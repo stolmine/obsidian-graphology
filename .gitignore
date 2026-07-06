@@ -1,0 +1,12 @@
+# build output
+main.js
+*.js.map
+
+# dependencies
+node_modules/
+
+# runtime plugin data (contains the plaintext API key — never commit)
+data.json
+
+# os / editor cruft
+.DS_Store

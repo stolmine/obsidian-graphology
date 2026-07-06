@@ -1,0 +1,9 @@
+{
+  "id": "handwriting-ocr",
+  "name": "Handwriting OCR",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Handwrite into a resizable ink box on any note, then commit: the box is rasterized and transcribed to Markdown via the Anthropic API, replacing the box in place. Apple Pencil on iPad, mouse on desktop.",
+  "author": "Bram",
+  "isDesktopOnly": false
+}

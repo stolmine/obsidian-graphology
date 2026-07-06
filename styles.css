@@ -1,0 +1,103 @@
+/* Handwriting OCR — ink box overlay */
+
+.hwocr-overlay {
+  position: absolute;
+  z-index: var(--layer-popover, 30);
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  /* Suppress the editor's native scroll/pinch while the box is active. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hwocr-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.hwocr-toolbar .hwocr-spacer {
+  flex: 1;
+}
+
+.hwocr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-normal);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.hwocr-btn:hover:not(:disabled) {
+  background: var(--background-modifier-hover);
+}
+
+.hwocr-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hwocr-btn-commit {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.hwocr-btn-commit:hover:not(:disabled) {
+  background: var(--interactive-accent-hover);
+}
+
+.hwocr-canvas {
+  display: block;
+  background: #ffffff;
+  /* The single most important rule for iPad: stop Safari/CodeMirror from
+     turning a stroke into a scroll or pinch gesture. */
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hwocr-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 50%,
+    var(--background-modifier-border) 50% 60%,
+    transparent 60% 70%,
+    var(--background-modifier-border) 70% 80%,
+    transparent 80%
+  );
+}
+
+.hwocr-busy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 13px;
+}

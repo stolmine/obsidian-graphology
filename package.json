@@ -1,0 +1,28 @@
+{
+  "name": "obsidian-handwriting-ocr",
+  "version": "0.1.0",
+  "description": "Obsidian plugin: handwrite into an ink box, transcribe to Markdown via the Anthropic API, replace in place.",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "keywords": [
+    "obsidian",
+    "handwriting",
+    "ocr",
+    "anthropic"
+  ],
+  "author": "Bram",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "latest",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "perfect-freehand": "^1.2.2"
+  }
+}
