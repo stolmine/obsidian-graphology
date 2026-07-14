@@ -1,4 +1,4 @@
-import { Editor, EditorPosition, Notice, Plugin } from "obsidian";
+import { Editor, EditorPosition, Notice, Platform, Plugin } from "obsidian";
 import {
   DEFAULT_SETTINGS,
   HandwritingOcrPluginLike,
@@ -9,8 +9,7 @@ import { InkBox } from "./box-widget";
 
 /** Minimal shape of the CM6 EditorView we reach through `editor.cm`. */
 interface CmLike {
-  dom: HTMLElement;
-  coordsAtPos(offset: number): { left: number; top: number; bottom: number } | null;
+  dom?: HTMLElement;
 }
 
 export default class HandwritingOcrPlugin
@@ -54,32 +53,22 @@ export default class HandwritingOcrPlugin
     const doc = cm?.dom?.ownerDocument ?? document;
     const win = doc.defaultView ?? window;
 
-    let left = win.innerWidth / 2 - 210;
-    let top = win.innerHeight / 2 - 120;
-    let editorRect = new DOMRect(0, 0, win.innerWidth, win.innerHeight);
-
-    if (cm && typeof cm.coordsAtPos === "function" && cm.dom) {
-      editorRect = cm.dom.getBoundingClientRect();
-      const coords = cm.coordsAtPos(editor.posToOffset(spawnPos));
-      if (coords) {
-        left = coords.left;
-        top = coords.bottom + 4;
-      } else {
-        left = editorRect.left + 24;
-        top = editorRect.top + 24;
-      }
-    }
+    // Fallback fill area if the box can't read the visible viewport (desktop
+    // uses this directly; mobile prefers window.visualViewport, keyboard-aware).
+    const editorRect = cm?.dom
+      ? cm.dom.getBoundingClientRect()
+      : new DOMRect(0, 0, win.innerWidth, win.innerHeight);
 
     this.activeBox = new InkBox({
       doc,
       editorRect,
-      left,
-      top,
       settings: this.settings,
       onCommit: (markdown) => this.insertMarkdown(editor, spawnPos, markdown),
       onClose: () => {
         this.activeBox = null;
-        editor.focus();
+        // Don't refocus the editor on mobile — it would re-summon the soft
+        // keyboard the box just suppressed.
+        if (!Platform.isMobile) editor.focus();
       },
     });
   }
